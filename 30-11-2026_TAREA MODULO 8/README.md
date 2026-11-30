@@ -111,7 +111,3 @@ Una vez realizada la firma e importada la política de confianza, comprobamos qu
 notation verify docker.io/mxguell/a62@sha256:c2183c30daf4149517a228fc4a867f6575e703a68d2ae91dc465607b1a9e4dbf
 
 ![](IMAGENES/img13.png)
-
-notation cert list --type ca
-
-![](IMAGENES/img14.png)
