@@ -112,10 +112,6 @@ notation verify docker.io/mxguell/a62@sha256:c2183c30daf4149517a228fc4a867f6575e
 
 ![](IMAGENES/img13.png)
 
-### **4.5. Consultar los certificados del firmante**
-
-Consultamos los certificados de confianza:
-
 notation cert list --type ca
 
 ![](IMAGENES/img14.png)
