@@ -1,4 +1,3 @@
-
 # Instalación de Jenkins con Docker
 
 Despliegue de Jenkins en un contenedor y creación de un Pipeline de cuatro etapas.
@@ -11,7 +10,7 @@ Descargamos la imagen de Jenkins LTS (versión estable con soporte a largo plazo
 docker pull jenkins/jenkins:lts
 ```
 
-![][image1]
+![](IMAGENES/image1.png)
 
 Comprobamos que la imagen se ha descargado correctamente:
 
@@ -19,7 +18,7 @@ Comprobamos que la imagen se ha descargado correctamente:
 docker images
 ```
 
-![][image2]
+![](IMAGENES/image2.png)
 
 ## PASO 2. Creación del contenedor de Jenkins
 
@@ -29,7 +28,7 @@ Creamos y ejecutamos el contenedor de Jenkins mediante el siguiente comando:
 docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home --restart unless-stopped jenkins/jenkins:lts
 ```
 
-![][image3]
+![](IMAGENES/image3.png)
 
 Con este comando, el contenedor se ejecuta en segundo plano (`-d`) y recibe el nombre `jenkins` (`--name`). Se publica el puerto 8080 para acceder a Jenkins desde el navegador y el puerto 50000 para la comunicación con los agentes.
 
@@ -41,7 +40,7 @@ Comprobamos que el contenedor está en ejecución:
 docker ps
 ```
 
-![][image4]
+![](IMAGENES/image4.png)
 
 ## PASO 3. Consulta de los logs y obtención de la contraseña inicial
 
@@ -51,7 +50,7 @@ Consultamos los registros de Jenkins para comprobar su estado:
 docker logs jenkins
 ```
 
-![][image5]
+![](IMAGENES/image5.png)
 
 Obtenemos la contraseña inicial del administrador mediante el siguiente comando:
 
@@ -59,7 +58,7 @@ Obtenemos la contraseña inicial del administrador mediante el siguiente comando
 docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
-![][image6]
+![](IMAGENES/image6.png)
 
 Copiamos la contraseña obtenida, ya que será necesaria durante el proceso de configuración inicial:
 
@@ -73,23 +72,23 @@ Abrimos el navegador y accedemos a la siguiente dirección:
 
 http://localhost:8080
 
-![][image7]
+![](IMAGENES/image7.png)
 
 A continuación, seguimos el asistente de configuración inicial:
 
 1. Introducimos la contraseña obtenida anteriormente y pulsamos **Continue**.
 2. Seleccionamos **Install suggested plugins** y esperamos a que finalice la instalación.
 
-![][image8]
+![](IMAGENES/image8.png)
 
 3. Creamos el usuario administrador.
 
-![][image9]
+![](IMAGENES/image9.png)
 
 4. Confirmamos la URL de Jenkins y pulsamos **Save and Finish**.
 5. Finalmente, pulsamos **Start using Jenkins** para acceder al panel principal.
 
-![][image10]
+![](IMAGENES/image10.png)
 
 ## PASO 5. Creación del Pipeline
 
@@ -100,7 +99,7 @@ Desde el panel principal de Jenkins, seguimos estos pasos:
 3. Seleccionamos la opción **Pipeline**.
 4. Pulsamos **OK**.
 
-![][image11]
+![](IMAGENES/image11.png)
 
 5. Nos desplazamos hasta la sección **Pipeline**.
 6. En el apartado **Definition**, seleccionamos **Pipeline script**.
@@ -140,7 +139,7 @@ pipeline {
 }
 ```
 
-![][image12]
+![](IMAGENES/image12.png)
 
 ## PASO 6. Ejecución del Pipeline
 
@@ -149,12 +148,12 @@ Una vez configurado el proyecto, procedemos a ejecutar el Pipeline:
 1. Pulsamos **Build Now**.
 2. Esperamos a que finalice la ejecución.
 
-![][image13]
+![](IMAGENES/image13.png)
 
 3. Accedemos a la ejecución **#1**.
 4. Seleccionamos **Console Output** para consultar los resultados.
 
-![][image14]
+![](IMAGENES/image14.png)
 
 Comprobamos que aparecen los siguientes mensajes en la consola:
 
@@ -168,7 +167,7 @@ Finished: SUCCESS
 
 **Comprobación 2: Pipeline ejecutado correctamente.**
 
-![][image15]
+![](IMAGENES/image15.png)
 
 ## PASO 7. Comprobación de las etapas del Pipeline
 
@@ -183,4 +182,4 @@ Todas deben aparecer en verde, indicando que se han ejecutado correctamente.
 
 **Comprobación 3: Las cuatro etapas del Pipeline se han ejecutado correctamente.**
 
-![][image16]
+![](IMAGENES/image16.png)
