@@ -1,4 +1,3 @@
-
 # Tarea 6.2
 
 ### 1. Descarga de la imagen de Ubuntu
@@ -9,7 +8,7 @@ Descargamos la imagen de Ubuntu versión 26.04 mediante el siguiente comando:
 docker pull ubuntu:26.04
 ```
 
-![][image1]
+![](IMAGENES/image1.png)
 
 ### 2. Creación del contenedor
 
@@ -19,7 +18,7 @@ Creamos un contenedor a partir de la imagen descargada y le asignamos el nombre 
 docker run -it --name actividad-a62 ubuntu:26.04
 ```
 
-![][image2]
+![](IMAGENES/image2.png)
 
 ### 3. Actualización e instalación de paquetes
 
@@ -29,7 +28,7 @@ Actualizamos la lista de paquetes disponibles:
 apt update -y
 ```
 
-![][image3]
+![](IMAGENES/image3.png)
 
 Instalamos Nano:
 
@@ -37,7 +36,7 @@ Instalamos Nano:
 apt install -y nano
 ```
 
-![][image4]
+![](IMAGENES/image4.png)
 
 Instalamos Vim:
 
@@ -45,7 +44,7 @@ Instalamos Vim:
 apt install -y vim
 ```
 
-![][image5]
+![](IMAGENES/image5.png)
 
 Instalamos Inetutils-tools:
 
@@ -53,7 +52,7 @@ Instalamos Inetutils-tools:
 apt install -y inetutils-tools
 ```
 
-![][image6]
+![](IMAGENES/image6.png)
 
 Instalamos Dnsutils:
 
@@ -61,7 +60,7 @@ Instalamos Dnsutils:
 apt install -y dnsutils
 ```
 
-![][image7]
+![](IMAGENES/image7.png)
 
 ### 4. Creación del usuario y salida del contenedor
 
@@ -80,7 +79,7 @@ Guardamos los cambios realizados en el contenedor mediante el siguiente comando:
 docker commit actividad-a62 mxguell/a62
 ```
 
-![][image8]
+![](IMAGENES/image8.png)
 
 ### 6. Publicación de la imagen en Docker Hub
 
@@ -90,7 +89,7 @@ Iniciamos sesión en Docker Hub:
 docker login
 ```
 
-![][image9]
+![](IMAGENES/image9.png)
 
 Subimos la imagen al repositorio:
 
@@ -98,13 +97,13 @@ Subimos la imagen al repositorio:
 docker push mxguell/a62
 ```
 
-![][image10]
+![](IMAGENES/image10.png)
 
 ### 7. Comprobación en Docker Hub
 
 Comprobamos que la imagen se ha publicado correctamente en nuestro Docker Hub.
 
-![][image11]
+![](IMAGENES/image11.png)
 
 
 # Tarea 6.3
@@ -113,19 +112,19 @@ Comprobamos que la imagen se ha publicado correctamente en nuestro Docker Hub.
 
 Creamos la carpeta `a-63` para almacenar los archivos necesarios.
 
-![][image12]
+![](IMAGENES/image12.png)
 
 ### 2. Creación del archivo Dockerfile
 
 Creamos el archivo `Dockerfile` dentro de la carpeta correspondiente.
 
-![][image13]
+![](IMAGENES/image13.png)
 
 ### 3. Configuración del Dockerfile
 
 Añadimos el siguiente contenido al archivo Dockerfile:
 
-![][image14]
+![](IMAGENES/image14.png)
 
 ### 4. Construcción y comprobación de la imagen
 
@@ -135,7 +134,7 @@ Construimos la imagen y le asignamos el nombre `mxguell/a63`:
 docker build -t mxguell/a63 .
 ```
 
-![][image15]
+![](IMAGENES/image15.png)
 
 Comprobamos que la imagen se ha creado correctamente:
 
@@ -143,7 +142,7 @@ Comprobamos que la imagen se ha creado correctamente:
 docker images
 ```
 
-![][image16]
+![](IMAGENES/image16.png)
 
 ### 5. Ejecución del contenedor
 
@@ -153,7 +152,7 @@ Arrancamos el contenedor en segundo plano, asignándole el nombre `actividad-a63
 docker run -d --name actividad-a63 -p 8080:80 mxguell/a63
 ```
 
-![][image17]
+![](IMAGENES/image17.png)
 
 ### 6. Comprobación desde el navegador
 
@@ -161,9 +160,9 @@ Accedemos desde el navegador a la siguiente dirección:
 
 http://localhost:8080
 
-![][image18]
+![](IMAGENES/image18.png)
 
-![][image19]
+![](IMAGENES/image19.png)
 
 ### 7. Publicación de la imagen en Docker Hub
 
@@ -173,7 +172,7 @@ Iniciamos sesión en Docker Hub:
 docker login
 ```
 
-![][image20]
+![](IMAGENES/image20.png)
 
 Subimos la imagen al repositorio:
 
@@ -181,13 +180,13 @@ Subimos la imagen al repositorio:
 docker push mxguell/a63
 ```
 
-![][image21]
+![](IMAGENES/image21.png)
 
 ### 8. Comprobación en Docker Hub
 
 Comprobamos que la imagen se encuentra correctamente publicada en nuestro Docker Hub.
 
-![][image22]
+![](IMAGENES/image22.png)
 
 ### 9. Descarga de las dos imágenes
 
@@ -197,13 +196,13 @@ Descargamos nuestras dos imágenes desde Docker Hub:
 docker pull mxguell/a62:latest
 ```
 
-![][image23]
+![](IMAGENES/image23.png)
 
 ```bash
 docker pull mxguell/a63:latest
 ```
 
-![][image24]
+![](IMAGENES/image24.png)
 
 Comprobamos el estado de los contenedores:
 
@@ -211,7 +210,7 @@ Comprobamos el estado de los contenedores:
 docker ps
 ```
 
-![][image25]
+![](IMAGENES/image25.png)
 
 ### 10. Ejecución y comprobación de a62
 
@@ -221,7 +220,7 @@ Ejecutamos un contenedor a partir de la imagen `mxguell/a62:latest`:
 docker run --rm -it --name prueba-a62 mxguell/a62:latest
 ```
 
-![][image26]
+![](IMAGENES/image26.png)
 
 Comprobamos la versión de Nano:
 
@@ -229,7 +228,7 @@ Comprobamos la versión de Nano:
 nano --version
 ```
 
-![][image27]
+![](IMAGENES/image27.png)
 
 Comprobamos la versión de Vim:
 
@@ -237,7 +236,7 @@ Comprobamos la versión de Vim:
 vim --version
 ```
 
-![][image28]
+![](IMAGENES/image28.png)
 
 Comprobamos la resolución DNS mediante:
 
@@ -245,7 +244,7 @@ Comprobamos la resolución DNS mediante:
 nslookup google.com
 ```
 
-![][image29]
+![](IMAGENES/image29.png)
 
 ### 11. Ejecución y comprobación de a63
 
@@ -255,19 +254,19 @@ Ejecutamos un contenedor a partir de la imagen `mxguell/a63:latest`, exponiendo 
 docker run -d --name prueba-a63 -p 8081:80 mxguell/a63:latest
 ```
 
-![][image30]
+![](IMAGENES/image30.png)
 
 Accedemos a la página principal:
 
 http://localhost:8081/index.html
 
-![][image31]
+![](IMAGENES/image31.png)
 
 Comprobamos la información de PHP:
 
 http://localhost:8081/info.php
 
-![][image32]
+![](IMAGENES/image32.png)
 
 
 # Tarea 6.3
@@ -276,7 +275,7 @@ http://localhost:8081/info.php
 
 Creamos el repositorio dentro del directorio correspondiente a nuestra tarea.
 
-![][image33]
+![](IMAGENES/image33.png)
 
 ### 2. Inicialización del repositorio Git
 
@@ -286,7 +285,7 @@ Inicializamos el repositorio:
 git init
 ```
 
-![][image34]
+![](IMAGENES/image34.png)
 
 ### 3. Añadimos el Dockerfile
 
@@ -296,7 +295,7 @@ Incorporamos el archivo Dockerfile al área de preparación:
 git add Dockerfile
 ```
 
-![][image35]
+![](IMAGENES/image35.png)
 
 ### 4. Creación del primer commit
 
@@ -306,7 +305,7 @@ Registramos los cambios realizados:
 git commit -m "Primer build A64"
 ```
 
-![][image36]
+![](IMAGENES/image36.png)
 
 Establecemos la rama principal con el nombre `main`:
 
@@ -314,7 +313,7 @@ Establecemos la rama principal con el nombre `main`:
 git branch -M main
 ```
 
-![][image37]
+![](IMAGENES/image37.png)
 
 ### 5. Conexión con el repositorio remoto
 
@@ -324,7 +323,7 @@ Vinculamos nuestro repositorio local con el repositorio remoto de GitHub:
 git remote add origin https://github.com/Mxguell/DOCKER_MAY/tree/main/13-11-2026_TAREA%20MODULO%206/repo_actividad-a64
 ```
 
-![][image38]
+![](IMAGENES/image38.png)
 
 Subimos los cambios al repositorio remoto:
 
@@ -336,43 +335,43 @@ git push -u origin main
 
 Comprobamos desde GitHub que el repositorio se ha creado correctamente y que nuestro Dockerfile se encuentra disponible.
 
-![][image39]
+![](IMAGENES/image39.png)
 
 ### 7. Conexión entre Docker Hub y GitHub
 
 Conectamos nuestra cuenta de Docker Hub con GitHub y creamos un repositorio.
 
-![][image40]
+![](IMAGENES/image40.png)
 
-![][image41]
+![](IMAGENES/image41.png)
 
 ### 8. Generación de un token
 
 Generamos un token de acceso para establecer la conexión entre ambas plataformas.
 
-![][image42]
+![](IMAGENES/image42.png)
 
 Comprobamos que el token se ha generado correctamente:
 
-![][image43]
+![](IMAGENES/image43.png)
 
 ### 9. Creación de un nuevo repositorio con el token
 
 Creamos un nuevo repositorio utilizando el token generado.
 
-![][image44]
+![](IMAGENES/image44.png)
 
 ### 10. Configuración de GitHub Actions
 
 Modificamos el proyecto y creamos la estructura de directorios `.github/workflows`:
 
-![][image45]
+![](IMAGENES/image45.png)
 
 ### 11. Ejecución de los tres builds
 
 Realizamos los tres procesos de construcción (*builds*):
 
-![][image46]
+![](IMAGENES/image46.png)
 
 ### 12. Actualización del repositorio
 
@@ -394,12 +393,12 @@ Subimos los cambios al repositorio remoto:
 git push origin main
 ```
 
-![][image47]
+![](IMAGENES/image47.png)
 
-![][image48]
+![](IMAGENES/image48.png)
 
-![][image49]
+![](IMAGENES/image49.png)
 
-![][image50]
+![](IMAGENES/image50.png)
 
-![][image51]
+![](IMAGENES/image51.png)
