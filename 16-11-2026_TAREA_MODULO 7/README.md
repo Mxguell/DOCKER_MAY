@@ -1,21 +1,20 @@
-
 # PRÁCTICA DE APLICACIONES WEB Y DOCKER-COMPOSE
 
 ## Práctica 1. Configuración de un servidor web Nginx
 
 Comenzamos creando la estructura de carpetas necesaria para el proyecto:
 
-![][image1]
+![](IMAGENES/image1.png)
 
-![][image2]
+![](IMAGENES/image2.png)
 
 **Contenido de docker-compose.yml:**
 
-![][image3]
+![](IMAGENES/image3.png)
 
 **Contenido de index.html:**
 
-![][image4]
+![](IMAGENES/image4.png)
 
 Ejecutamos los contenedores:
 
@@ -23,13 +22,13 @@ Ejecutamos los contenedores:
 docker-compose up -d
 ```
 
-![][image5]
+![](IMAGENES/image5.png)
 
 Comprobamos el funcionamiento del servidor web desde el navegador accediendo a:
 
 `http://localhost:8080`
 
-![][image6]
+![](IMAGENES/image6.png)
 
 ## Práctica 2. Incorporación de PHP al servidor web
 
@@ -37,19 +36,19 @@ A continuación, ampliamos la configuración anterior incorporando PHP al servid
 
 Comenzamos creando la estructura de carpetas correspondiente:
 
-![][image7]
+![](IMAGENES/image7.png)
 
 **Contenido de docker-compose.yml:**
 
-![][image8]
+![](IMAGENES/image8.png)
 
 **Contenido de nginx/default.conf:**
 
-![][image9]
+![](IMAGENES/image9.png)
 
 **Contenido de index.php:**
 
-![][image10]
+![](IMAGENES/image10.png)
 
 Ejecutamos los contenedores:
 
@@ -57,13 +56,13 @@ Ejecutamos los contenedores:
 docker-compose up -d
 ```
 
-![][image11]
+![](IMAGENES/image11.png)
 
 Comprobamos el funcionamiento de PHP desde el navegador accediendo a:
 
 `http://localhost:8080/index.php`
 
-![][image12]
+![](IMAGENES/image12.png)
 
 Verificamos la versión de PHP desde el interior del contenedor:
 
@@ -72,7 +71,7 @@ docker exec -it servidor_php bash
 php -v
 ```
 
-![][image13]
+![](IMAGENES/image13.png)
 
 ## Práctica 3. Incorporación de MySQL y conexión con PHP
 
@@ -80,23 +79,23 @@ En esta tercera práctica incorporamos MySQL y configuramos la conexión entre P
 
 **Estructura de carpetas:**
 
-![][image14]
+![](IMAGENES/image14.png)
 
 **Contenido de docker-compose.yml:**
 
-![][image15]
+![](IMAGENES/image15.png)
 
 **Contenido de Dockerfile:**
 
-![][image16]
+![](IMAGENES/image16.png)
 
 **Contenido de nginx/default.conf:**
 
-![][image17]
+![](IMAGENES/image17.png)
 
 **Contenido de index.php:**
 
-![][image18]
+![](IMAGENES/image18.png)
 
 Ejecutamos y construimos los contenedores:
 
@@ -104,7 +103,7 @@ Ejecutamos y construimos los contenedores:
 docker-compose up -d --build
 ```
 
-![][image19]
+![](IMAGENES/image19.png)
 
 Accedemos al contenedor de MySQL para iniciar sesión en la base de datos:
 
@@ -113,13 +112,13 @@ docker exec -it servidor_mysql bash
 mysql -u root -p
 ```
 
-![][image20]
+![](IMAGENES/image20.png)
 
 Comprobamos el funcionamiento de la conexión desde el navegador accediendo a:
 
 `http://localhost:8080/index.php`
 
-![][image21]
+![](IMAGENES/image21.png)
 
 ## Práctica 4. Despliegue de WordPress con MySQL
 
@@ -127,11 +126,11 @@ Continuamos con el despliegue de WordPress utilizando MySQL como sistema gestor 
 
 **Estructura de carpetas:**
 
-![][image22]
+![](IMAGENES/image22.png)
 
 **Contenido:**
 
-![][image23]
+![](IMAGENES/image23.png)
 
 Iniciamos los contenedores:
 
@@ -139,13 +138,13 @@ Iniciamos los contenedores:
 docker-compose up -d
 ```
 
-![][image24]
+![](IMAGENES/image24.png)
 
 Comprobamos el funcionamiento desde el navegador:
 
-![][image25]
+![](IMAGENES/image25.png)
 
-![][image26]
+![](IMAGENES/image26.png)
 
 Verificamos la conexión con MySQL accediendo al contenedor correspondiente:
 
@@ -153,7 +152,7 @@ Verificamos la conexión con MySQL accediendo al contenedor correspondiente:
 docker exec -it wordpress_mysql bash
 ```
 
-![][image27]
+![](IMAGENES/image27.png)
 
 ## Práctica 5. Despliegue de Joomla utilizando la misma base de datos MySQL
 
@@ -161,7 +160,7 @@ Por último, desplegamos Joomla utilizando la misma instancia de MySQL empleada 
 
 **Estructura de carpetas (trabajamos sobre la anterior):**
 
-![][image28]
+![](IMAGENES/image28.png)
 
 Accedemos al contenedor de MySQL:
 
@@ -169,7 +168,7 @@ Accedemos al contenedor de MySQL:
 docker exec -it wordpress_mysql bash
 ```
 
-![][image29]
+![](IMAGENES/image29.png)
 
 Creamos una base de datos independiente y un usuario específico para Joomla mediante las siguientes instrucciones SQL:
 
@@ -178,15 +177,15 @@ CREATE DATABASE joomla_db;
 CREATE USER 'joomla_user'@'%' IDENTIFIED BY 'joomla123';
 ```
 
-![][image30]
+![](IMAGENES/image30.png)
 
 Comprobamos que la nueva base de datos se ha creado correctamente:
 
-![][image31]
+![](IMAGENES/image31.png)
 
 Salimos del contenedor y modificamos el archivo `docker-compose.yml` para incorporar la configuración de Joomla:
 
-![][image32]
+![](IMAGENES/image32.png)
 
 Ejecutamos los contenedores:
 
@@ -194,16 +193,16 @@ Ejecutamos los contenedores:
 docker-compose up -d
 ```
 
-![][image33]
+![](IMAGENES/image33.png)
 
 Comprobamos el funcionamiento de Joomla desde el navegador accediendo a:
 
 `http://localhost:8081`
 
-![][image34]
+![](IMAGENES/image34.png)
 
 Finalmente, comprobamos que WordPress y Joomla funcionan simultáneamente:
 
-![][image35]
+![](IMAGENES/image35.png)
 
-![][image36]
+![](IMAGENES/image36.png)
