@@ -1,50 +1,6 @@
 
 # PRÁCTICA DE APLICACIONES WEB Y DOCKER-COMPOSE
 
-Conjunto de prácticas utilizando Docker Compose. Cada práctica incrementa progresivamente su complejidad y se construye sobre la anterior, permitiendo comprender cómo se integran diferentes componentes dentro de una arquitectura web.
-
-**Práctica 1:** Configuración de un servidor web sencillo utilizando Nginx.
-
-**Práctica 2:** Ampliación de la práctica anterior mediante la incorporación de PHP.
-
-**Práctica 3:** Incorporación de MySQL y conexión de PHP con la base de datos.
-
-**Práctica 4:** Despliegue de WordPress con conexión a MySQL.
-
-**Práctica 5:** Despliegue de Joomla utilizando la misma base de datos MySQL.
-
-Cada práctica aumenta progresivamente en complejidad y proporciona una comprensión práctica del funcionamiento de los servidores web, las bases de datos y las aplicaciones web en un entorno de contenedores.
-
-**Estructura de carpetas:**
-
-```text
-── docker-compose.yml
-── html
-    └── index.html
-```
-
-A continuación, se detallan los pasos que el alumnado debe seguir para realizar las prácticas propuestas, incluyendo la conexión a la base de datos y los comandos de Docker necesarios para acceder a los directorios del servidor web.
-
-## Ejecución de los contenedores. Flujo de trabajo
-
-Los siguientes pasos proporcionan una guía práctica para comprender el funcionamiento de Docker y la interacción entre las distintas tecnologías involucradas en el desarrollo y despliegue de aplicaciones web.
-
-1. Iniciamos los contenedores mediante el siguiente comando:
-
-   ```bash
-   docker-compose up -d
-   ```
-
-2. Accedemos al contenedor PHP y verificamos que los archivos se encuentran en `/var/www/html`.
-
-3. Revisamos el código del archivo PHP y comprobamos que la conexión con la base de datos está correctamente configurada.
-
-4. Abrimos un navegador y accedemos a la siguiente dirección para visualizar el resultado:
-
-   `http://localhost:8080/index.php`
-
-5. Si necesitamos realizar consultas, accedemos al contenedor MySQL y ejecutamos los comandos SQL correspondientes.
-
 ## Práctica 1. Configuración de un servidor web Nginx
 
 Comenzamos creando la estructura de carpetas necesaria para el proyecto:
